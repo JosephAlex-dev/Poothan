@@ -1,0 +1,21 @@
+{
+  "model_name": "MobileNetV3-Large",
+  "task": "3-class freshness classification",
+  "classes": [
+    "Fresh",
+    "Semi-fresh",
+    "Rotten"
+  ],
+  "class_mapping": {
+    "Fresh": 0,
+    "Semi-fresh": 1,
+    "Rotten": 2
+  },
+  "input_size": 224,
+  "input_channels": 3,
+  "normalization": {
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "checkpoint": "poothan_freshness_mobilenetv3_best.pth"
+}

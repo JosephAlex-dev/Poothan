@@ -1,0 +1,273 @@
+/* ============================================================
+   POOTHAN — Global Design Tokens & Stylesheet
+   Tailwind CSS v4 + Editorial Mint Architecture
+   Reference: Keyvo-style Mint Framing, Forest Green & Editorial Typography
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss" source("../src");
+@source "../index.html";
+
+/* Enable class-based dark mode variant in Tailwind CSS v4 with higher specificity than light utilities */
+@custom-variant dark (&:is(.dark, .dark *));
+
+/* ------------ Design Tokens ------------ */
+:root {
+  /* Editorial Mint & Forest Palette (Light Theme) */
+  --color-mint-frame:          #D8F9D6;
+  --color-mint-subtle:         #EAFBE9;
+  --color-primary-bg:          #F7F8F4;
+  --color-surface-white:       #FFFFFF;
+  --color-text-primary:        #10251A;
+  --color-text-muted:          #657168;
+  --color-text-faint:          #8D9B91;
+  --color-action-primary:      #123D25;
+  --color-action-hover:        #1C5634;
+  --color-border-thin:         #DDE4DB;
+  --color-border-soft:         #EAEFE9;
+  --color-surface-subtle:      #EEF2EC;
+  
+  /* Semantic Freshness Accents */
+  --color-fresh-accent:        #267849;
+  --color-fresh-bg:            #E4F6EB;
+  --color-caution-accent:      #9A6B17;
+  --color-caution-bg:          #FEF7E6;
+  --color-error-accent:        #B53A35;
+  --color-error-bg:            #FDEBEB;
+  
+  /* Reference Editorial Highlights */
+  --color-editorial-pink:      #FCE7F0;
+  --color-editorial-pink-text: #832649;
+  --color-app-sidebar:         #0E281A;
+
+  /* Core Semantic Aliases for Components (Settings, Results, Dashboard) */
+  --color-bg:                  #F7F8F4;
+  --color-surface:             #FFFFFF;
+  --color-text:                #10251A;
+  --color-border:              #DDE4DB;
+  --color-brand:               #123D25;
+  --color-brand-hover:         #1C5634;
+
+  /* Typography */
+  --font-sans:                 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing Scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows - Understated & Crisp */
+  --shadow-subtle: 0 1px 3px 0 rgba(16, 37, 26, 0.04), 0 1px 2px -1px rgba(16, 37, 26, 0.04);
+  --shadow-card:   0 4px 12px -2px rgba(16, 37, 26, 0.05), 0 2px 4px -2px rgba(16, 37, 26, 0.03);
+  --shadow-elevated: 0 12px 28px -6px rgba(16, 37, 26, 0.08), 0 4px 8px -4px rgba(16, 37, 26, 0.04);
+
+  /* Layout */
+  --max-content: 76rem;
+  --max-prose:   46rem;
+  --nav-height:  4.0rem;
+}
+
+/* ------------ Dark Mode Overrides ------------ */
+html.dark,
+:root.dark,
+[data-theme="dark"],
+.dark {
+  --color-mint-frame:          #08170F;
+  --color-mint-subtle:         #0C2216;
+  --color-primary-bg:          #0B120E;
+  --color-surface-white:       #121D16;
+  --color-text-primary:        #F4FAF5;
+  --color-text-muted:          #9BB1A1;
+  --color-text-faint:          #687F6F;
+  --color-action-primary:      #267849;
+  --color-action-hover:        #318C58;
+  --color-border-thin:         #1F3325;
+  --color-border-soft:         #18291E;
+  --color-surface-subtle:      #16241B;
+  --color-app-sidebar:         #07130B;
+  
+  --color-fresh-bg:            #102E1B;
+  --color-caution-bg:          #2A1D06;
+  --color-error-bg:            #2D1111;
+  --color-editorial-pink:      #30101B;
+  --color-editorial-pink-text: #F9A8D4;
+
+  /* Dark Semantic Aliases for Components (Settings, Results, Dashboard) */
+  --color-bg:                  #0B120E;
+  --color-surface:             #121D16;
+  --color-text:                #F4FAF5;
+  --color-border:              #1F3325;
+  --color-brand:               #267849;
+  --color-brand-hover:         #318C58;
+}
+
+/* Base Body Styles */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-mint-frame);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Color Token Utility Classes */
+.bg-mint-frame { background-color: var(--color-mint-frame); }
+.bg-canvas { background-color: var(--color-surface-white); }
+.bg-subtle-surface { background-color: var(--color-surface-subtle); }
+.bg-page-base { background-color: var(--color-primary-bg); }
+.text-main { color: var(--color-text-primary); }
+.text-muted-custom { color: var(--color-text-muted); }
+.text-faint-custom { color: var(--color-text-faint); }
+.border-line { border-color: var(--color-border-thin); }
+.border-line-soft { border-color: var(--color-border-soft); }
+
+/* Keyvo Mint Outer Framing Wrapper */
+.mint-outer-frame {
+  background-color: var(--color-mint-frame);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0.5rem;
+  transition: background-color 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .mint-outer-frame {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mint-outer-frame {
+    padding: 1.5rem;
+  }
+}
+
+/* Floating White Window / Canvas */
+.floating-app-canvas {
+  background-color: var(--color-surface-white);
+  border: 1px solid var(--color-border-thin);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+@media (min-width: 1024px) {
+  .floating-app-canvas {
+    min-height: calc(100vh - 4.5rem);
+  }
+}
+
+/* Editorial Eyebrow Badges */
+.eyebrow-pill-mint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--color-mint-frame);
+  color: var(--color-action-primary);
+  border: 1px solid rgba(18, 61, 37, 0.12);
+}
+
+.eyebrow-pill-pink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--color-editorial-pink);
+  color: var(--color-editorial-pink-text);
+  border: 1px solid rgba(131, 38, 73, 0.15);
+}
+
+/* Minimal Editorial Buttons */
+.btn-primary-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-action-primary);
+  color: #FFFFFF;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+  border: 1px solid var(--color-action-primary);
+  cursor: pointer;
+}
+
+.btn-primary-forest:hover {
+  background-color: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+
+.btn-secondary-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-text-primary);
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 180ms ease;
+  border: 1px solid var(--color-border-thin);
+  cursor: pointer;
+}
+
+.btn-secondary-outline:hover {
+  background-color: var(--color-surface-subtle);
+  border-color: #CBD6C9;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD6C9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0B29E;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2A4333;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3B5B46;
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "2ed86e255c83",
+    "created_at": "2026-10-19T21:02:09.929922",
+    "author_name": "Joseph Alex",
+    "category": "General Feedback",
+    "comment": "This is a test message",
+    "status": "read",
+    "tag": "Suggestion",
+    "admin_notes": null
+  },
+  {
+    "id": "4277b2a180ae",
+    "created_at": "2026-10-19T20:52:08.868632",
+    "author_name": "POOTHAN Research Team",
+    "category": "General Feedback",
+    "comment": "Welcome to the POOTHAN Testing & Suggestions Hub! Please test our new Produce Ripening Discriminator (e.g. bananas with sugar spots vs true rot) and drop your observations, suggestions, and feature requests here. All comments are saved to the backend database and shared across all testers.",
+    "status": "read",
+    "tag": "Observation",
+    "admin_notes": null
+  }
+]

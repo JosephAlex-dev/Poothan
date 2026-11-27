@@ -1,0 +1,1982 @@
+{
+ "version": 1,
+ "how_to_read": "Each food has text lists (normal, warning, rotten) and machine rules. A condition {f, t} means: feature f is above the 'warn' or 'rot' limit of that food. Limits are learned from Fresh images by calibrate. never_rot_alone lists features that may not decide Rotten alone.",
+ "rule_types": {
+  "hard_rotten": "Any one fired rule makes the item Rotten and days left 0.",
+  "soft_rotten": "Needs at least 2 fired soft rules to make the item Rotten.",
+  "warning": "Reduces days left. Never makes the item Rotten.",
+  "flag": "Adds a note for the user. Does not change the label."
+ },
+ "global_rules": [
+  {
+   "id": "sensor_gas_rot",
+   "type": "flag",
+   "all": [
+    {
+     "f": "gas",
+     "t": "rot"
+    }
+   ],
+   "why": "Gas reading is far above fresh readings."
+  },
+  {
+   "id": "sensor_gas_warn",
+   "type": "warning",
+   "all": [
+    {
+     "f": "gas",
+     "t": "warn"
+    }
+   ],
+   "why": "Gas reading is above fresh readings."
+  }
+ ],
+ "foods": {
+  "apple": {
+   "group": "fruit",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "spot_density",
+    "brown_share"
+   ],
+   "normal": [
+    "Red, green or yellow skin by variety",
+    "Small dots on the skin",
+    "Brown rough netting near the stem (russet)",
+    "Slight loss of shine"
+   ],
+   "warning": [
+    "Wrinkled skin",
+    "Dull colour",
+    "Small flat bruise"
+   ],
+   "rotten": [
+    "Large brown or black patch",
+    "Sunken soft area",
+    "White fuzzy mould",
+    "Broken skin with leaking"
+   ],
+   "rules": [
+    {
+     "id": "apple_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "apple_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "apple_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "apple_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "apple_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is wrinkling. Fruit is losing water."
+    },
+    {
+     "id": "apple_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "More brown colour than a fresh apple usually shows."
+    }
+   ]
+  },
+  "banana": {
+   "group": "fruit",
+   "per_object": false,
+   "features_off": [
+    "mould_green",
+    "wrinkle"
+   ],
+   "never_rot_alone": [
+    "spot_density",
+    "dark_share",
+    "brown_share"
+   ],
+   "normal": [
+    "Green when unripe",
+    "Yellow with small freckles when ripe",
+    "Dark stem tip"
+   ],
+   "warning": [
+    "Many freckles",
+    "Rising brown share",
+    "Thin looking skin"
+   ],
+   "rotten": [
+    "One big connected black patch",
+    "Mushy or collapsed shape",
+    "White or grey mould on the peel"
+   ],
+   "rules": [
+    {
+     "id": "banana_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "banana_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "banana_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "banana_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "banana_spot_density_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "spot_density",
+       "t": "warn"
+      }
+     ],
+     "why": "Many freckles. Ripe and ageing, but not rotten."
+    },
+    {
+     "id": "banana_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown share is rising. Overripe."
+    }
+   ]
+  },
+  "grape": {
+   "group": "fruit",
+   "per_object": true,
+   "features_off": [
+    "mould_green",
+    "spot_density"
+   ],
+   "never_rot_alone": [
+    "white_share",
+    "dark_share"
+   ],
+   "normal": [
+    "Green, red or black by variety",
+    "White powdery bloom on the skin",
+    "Small colour difference inside a bunch"
+   ],
+   "warning": [
+    "Shrivelled berries",
+    "Dull skin",
+    "Dry brown stem"
+   ],
+   "rotten": [
+    "Brown soft berries",
+    "Split berries with leaking",
+    "Fuzzy white or grey mould",
+    "Dark sunken spots"
+   ],
+   "rules": [
+    {
+     "id": "grape_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "grape_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy growth. Bloom is smooth and even, so it is ignored."
+    },
+    {
+     "id": "grape_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "grape_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "grape_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Berries are shrivelling."
+    },
+    {
+     "id": "grape_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Berries are turning brown."
+    }
+   ]
+  },
+  "mango": {
+   "group": "fruit",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "spot_density",
+    "yellow_share",
+    "orange_share",
+    "red_share",
+    "green_share"
+   ],
+   "normal": [
+    "Green turning yellow, orange or red blush",
+    "Small dark dots on the skin",
+    "Sap marks near the stem"
+   ],
+   "warning": [
+    "Wrinkled skin",
+    "Spreading brown spots",
+    "Soft look"
+   ],
+   "rotten": [
+    "Large black sunken patches",
+    "Mould near the stem",
+    "Leaking",
+    "Collapsed shape"
+   ],
+   "rules": [
+    {
+     "id": "mango_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "mango_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "mango_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "mango_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "mango_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is wrinkling."
+    },
+    {
+     "id": "mango_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown spots are spreading."
+    }
+   ]
+  },
+  "orange": {
+   "group": "fruit",
+   "per_object": false,
+   "features_off": [],
+   "never_rot_alone": [
+    "green_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Green to orange colour",
+    "Green patches on a ripe orange",
+    "Rough peel",
+    "Small scars"
+   ],
+   "warning": [
+    "Dull or hard peel",
+    "Wrinkled peel",
+    "Flat soft spots"
+   ],
+   "rotten": [
+    "Blue green or white fuzzy mould",
+    "Soft brown sunken patches",
+    "Leaking"
+   ],
+   "rules": [
+    {
+     "id": "orange_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "orange_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "orange_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Blue green powdery growth. Smooth green peel is ignored."
+    },
+    {
+     "id": "orange_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "orange_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "orange_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Peel is wrinkling."
+    },
+    {
+     "id": "orange_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown soft areas are growing."
+    }
+   ]
+  },
+  "strawberry": {
+   "group": "fruit",
+   "per_object": false,
+   "features_off": [
+    "mould_green",
+    "wrinkle"
+   ],
+   "never_rot_alone": [
+    "spot_density",
+    "green_share",
+    "yellow_share"
+   ],
+   "normal": [
+    "Yellow seeds on the surface",
+    "Green leaves on top",
+    "Pale shoulder near the top"
+   ],
+   "warning": [
+    "Very dark red colour",
+    "Soft look",
+    "Brown or dry leaves"
+   ],
+   "rotten": [
+    "Dark brown or black soft patches",
+    "Grey fuzzy mould",
+    "Leaking juice",
+    "Collapsed shape"
+   ],
+   "rules": [
+    {
+     "id": "strawberry_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "strawberry_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Grey or white fuzz. Seeds are small and are removed before measuring."
+    },
+    {
+     "id": "strawberry_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "strawberry_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "strawberry_dark_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "dark_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Colour is getting very dark."
+    },
+    {
+     "id": "strawberry_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown colour is showing."
+    }
+   ]
+  },
+  "bell_pepper": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "green_share",
+    "red_share",
+    "yellow_share",
+    "orange_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Green, red, yellow or orange by ripeness",
+    "Glossy skin",
+    "Colour changing from green to red",
+    "Natural ridges"
+   ],
+   "warning": [
+    "Wrinkles near the shoulder",
+    "Dull skin",
+    "Soft dents"
+   ],
+   "rotten": [
+    "Sunken soft dark patch",
+    "Black spots",
+    "White or grey mould near the stem",
+    "Slimy look"
+   ],
+   "rules": [
+    {
+     "id": "bell_pepper_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "bell_pepper_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "bell_pepper_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "bell_pepper_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "bell_pepper_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is drying and wrinkling."
+    },
+    {
+     "id": "bell_pepper_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown areas are showing."
+    }
+   ]
+  },
+  "capsicum": {
+   "extends": "bell_pepper",
+   "note": "Same rule block as bell pepper. Tell me if your capsicum images are a different shape or colour."
+  },
+  "bitter_gourd": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green",
+    "wrinkle",
+    "spot_density"
+   ],
+   "never_rot_alone": [
+    "spot_density",
+    "wrinkle",
+    "yellow_share",
+    "orange_share"
+   ],
+   "normal": [
+    "Green with ridges",
+    "Bumpy warts on the surface"
+   ],
+   "warning": [
+    "Yellow patches (overripe)",
+    "Orange colour (very overripe)",
+    "Soft look"
+   ],
+   "rotten": [
+    "Black or brown soft patches",
+    "White mould",
+    "Slimy look",
+    "Collapsed or split body"
+   ],
+   "rules": [
+    {
+     "id": "bitter_gourd_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "bitter_gourd_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "bitter_gourd_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "bitter_gourd_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "bitter_gourd_yellow_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "yellow_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Turning yellow. Overripe."
+    },
+    {
+     "id": "bitter_gourd_orange_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "orange_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Turning orange. Very overripe."
+    },
+    {
+     "id": "bitter_gourd_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown areas are showing."
+    }
+   ]
+  },
+  "carrot": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "white_share",
+    "green_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Orange colour",
+    "Fine root lines",
+    "Green shoulder from sunlight",
+    "Slightly pale cut end"
+   ],
+   "warning": [
+    "Dry white blush on the surface",
+    "Wrinkles",
+    "Limp look"
+   ],
+   "rotten": [
+    "Slimy dark brown or black soft patches",
+    "White fuzzy mould",
+    "Sunken black areas"
+   ],
+   "rules": [
+    {
+     "id": "carrot_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "carrot_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy white growth. Dry white blush is smooth, so it is ignored."
+    },
+    {
+     "id": "carrot_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "carrot_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "carrot_white_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "white_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Dry white blush. Carrot is dehydrating."
+    },
+    {
+     "id": "carrot_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Surface is wrinkling."
+    }
+   ]
+  },
+  "chile_pepper": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "red_share",
+    "wrinkle",
+    "spot_density"
+   ],
+   "normal": [
+    "Green turning red as it ripens",
+    "Naturally thin or wrinkled skin in some types",
+    "Curved shape"
+   ],
+   "warning": [
+    "More wrinkles than a fresh chili shows",
+    "Dull colour",
+    "Yellowing of a green chili"
+   ],
+   "rotten": [
+    "Black or brown soft spots",
+    "White fuzzy mould near the stem",
+    "Slimy look",
+    "Collapsed shape"
+   ],
+   "rules": [
+    {
+     "id": "chile_pepper_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "chile_pepper_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "chile_pepper_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "chile_pepper_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "chile_pepper_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Wrinkles are above what fresh chilies show."
+    },
+    {
+     "id": "chile_pepper_yellow_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "yellow_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Green chili is yellowing."
+    },
+    {
+     "id": "chile_pepper_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown areas are showing."
+    }
+   ]
+  },
+  "cucumber": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "yellow_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Dark to light green",
+    "Light stripes",
+    "Small yellow belly spot where it lay on the soil",
+    "Small bumps",
+    "Waxy shine"
+   ],
+   "warning": [
+    "Yellowing over a large area (overripe)",
+    "Wrinkled tip",
+    "Soft ends"
+   ],
+   "rotten": [
+    "Soft sunken watery spots",
+    "Slimy look",
+    "White mould",
+    "Dark patches"
+   ],
+   "rules": [
+    {
+     "id": "cucumber_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "cucumber_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "cucumber_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "cucumber_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "cucumber_yellow_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "yellow_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Yellow over a large area. The small belly spot is normal and stays below this limit."
+    },
+    {
+     "id": "cucumber_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is wrinkling."
+    }
+   ]
+  },
+  "okra": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green"
+   ],
+   "never_rot_alone": [
+    "brown_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Green with ridges",
+    "Fine hairs",
+    "Light brown tip",
+    "Small marks along ridge edges"
+   ],
+   "warning": [
+    "Brown or black lines along the ridges (bruising)",
+    "Dry brown tip",
+    "Wrinkles"
+   ],
+   "rotten": [
+    "Slimy dark soft areas",
+    "Large black patches",
+    "White mould",
+    "Mushy shape"
+   ],
+   "rules": [
+    {
+     "id": "okra_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "okra_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy growth. Fine natural hairs are ignored by the texture and size check."
+    },
+    {
+     "id": "okra_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "okra_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "okra_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Ridge bruising is increasing."
+    },
+    {
+     "id": "okra_spot_density_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "spot_density",
+       "t": "warn"
+      }
+     ],
+     "why": "Many dark marks."
+    },
+    {
+     "id": "okra_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Pods are wrinkling."
+    }
+   ]
+  },
+  "potato": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [
+    "mould_green",
+    "brown_share"
+   ],
+   "never_rot_alone": [
+    "brown_share",
+    "spot_density",
+    "dark_share",
+    "wrinkle"
+   ],
+   "normal": [
+    "Brown, tan, red or yellow skin by variety",
+    "Eyes",
+    "Soil marks",
+    "Small scratches",
+    "Rough scab like skin"
+   ],
+   "warning": [
+    "Green patches under the skin (unsafe, do not eat as it is)",
+    "Sprouts",
+    "Wrinkles",
+    "Soft look"
+   ],
+   "rotten": [
+    "Dark soft wet patches",
+    "White, grey or pink mould",
+    "Slimy look",
+    "Sunken black areas"
+   ],
+   "rules": [
+    {
+     "id": "potato_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "potato_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "potato_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "potato_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "potato_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is wrinkling."
+    },
+    {
+     "id": "potato_green_flag",
+     "type": "flag",
+     "all": [
+      {
+       "f": "green_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Green skin patches. Mark as unsafe to eat as it is."
+    },
+    {
+     "id": "potato_green_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "green_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Green areas are above what fresh potatoes show."
+    },
+    {
+     "id": "potato_sprouting_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "sprout_score",
+       "t": "warn"
+      }
+     ],
+     "why": "Sprouts emerging from eyes. Tuber is aging and synthesizing glycoalkaloids."
+    },
+    {
+     "id": "potato_black_moles_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "black_mole_count",
+       "t": "warn"
+      }
+     ],
+     "why": "Discrete dark surface moles / sclerotia detected (Black Scurf Rhizoctonia / scab)."
+    },
+    {
+     "id": "potato_sprouting_severe",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "sprout_score",
+       "t": "rot"
+      }
+     ],
+     "why": "Heavy sprouting with advanced senescence and high glycoalkaloid risk."
+    }
+   ]
+  },
+  "tomato": {
+   "group": "vegetable",
+   "per_object": false,
+   "features_off": [],
+   "never_rot_alone": [
+    "green_share",
+    "yellow_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Green to red colour",
+    "Yellow shoulders",
+    "Small cracks around the stem",
+    "Stem scar",
+    "Shine"
+   ],
+   "warning": [
+    "Wrinkled skin",
+    "Soft look",
+    "Dull colour",
+    "Wide cracks"
+   ],
+   "rotten": [
+    "Sunken water soaked dark patch",
+    "Black or leathery patch at the bottom end",
+    "White or grey mould",
+    "Leaking",
+    "Collapsed shape"
+   ],
+   "rules": [
+    {
+     "id": "tomato_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "tomato_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "tomato_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green growth. Smooth green skin of an unripe tomato is ignored."
+    },
+    {
+     "id": "tomato_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "tomato_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "tomato_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Skin is wrinkling."
+    },
+    {
+     "id": "tomato_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Brown areas are showing."
+    }
+   ]
+  },
+  "almond": {
+   "group": "dry_fruit",
+   "per_object": true,
+   "features_off": [
+    "wrinkle"
+   ],
+   "never_rot_alone": [
+    "wrinkle",
+    "brown_share",
+    "white_share"
+   ],
+   "normal": [
+    "Tan to brown skin",
+    "Natural skin ridges and lines",
+    "Small light patches of loose skin"
+   ],
+   "warning": [
+    "Darkening colour",
+    "Oily dark spots",
+    "Many small marks"
+   ],
+   "rotten": [
+    "Fuzzy white, grey, green or black mould",
+    "Black spots",
+    "Small holes from insects",
+    "Dark crumbly inside on broken pieces"
+   ],
+   "rules": [
+    {
+     "id": "almond_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "almond_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green or blue green growth on the surface."
+    },
+    {
+     "id": "almond_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "almond_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "almond_many_marks",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "spot_density",
+       "t": "rot"
+      }
+     ],
+     "why": "Many small dark marks or holes. Needs one more rotten sign."
+    },
+    {
+     "id": "almond_dark_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "dark_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Nut is darkening."
+    },
+    {
+     "id": "almond_spot_density_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "spot_density",
+       "t": "warn"
+      }
+     ],
+     "why": "Many small marks."
+    }
+   ]
+  },
+  "cashew": {
+   "group": "dry_fruit",
+   "per_object": true,
+   "features_off": [],
+   "never_rot_alone": [
+    "white_share",
+    "yellow_share"
+   ],
+   "normal": [
+    "Pale cream or ivory colour",
+    "Curved kidney shape",
+    "Slightly darker tip"
+   ],
+   "warning": [
+    "Yellowing or darker colour",
+    "Oily spots",
+    "Shrivelling"
+   ],
+   "rotten": [
+    "Fuzzy mould",
+    "Black patches",
+    "Dark brown shrivelled body",
+    "Holes"
+   ],
+   "rules": [
+    {
+     "id": "cashew_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy white or grey growth on the surface."
+    },
+    {
+     "id": "cashew_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green or blue green growth on the surface."
+    },
+    {
+     "id": "cashew_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "cashew_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "cashew_brown_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "brown_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Browning is increasing."
+    },
+    {
+     "id": "cashew_dark_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "dark_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Oily dark spots or darkening."
+    },
+    {
+     "id": "cashew_wrinkle_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "wrinkle",
+       "t": "warn"
+      }
+     ],
+     "why": "Nut is shrivelling."
+    }
+   ]
+  },
+  "fig": {
+   "group": "dry_fruit",
+   "per_object": true,
+   "features_off": [
+    "wrinkle",
+    "spot_density"
+   ],
+   "never_rot_alone": [
+    "white_share",
+    "wrinkle",
+    "spot_density",
+    "brown_share",
+    "dark_share",
+    "black_share"
+   ],
+   "normal": [
+    "Green, purple, brown or black by variety",
+    "Tiny seeds visible",
+    "Small crack at the crown",
+    "Fine white sugar bloom on dried figs"
+   ],
+   "warning": [
+    "Heavy sugar crystals (old and dry)",
+    "Very hard look"
+   ],
+   "rotten": [
+    "Fuzzy white, grey, green or black mould",
+    "Wet leaking or fermented look",
+    "Large dark sunken patch"
+   ],
+   "rules": [
+    {
+     "id": "fig_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy growth. Sugar bloom is fine, hard and evenly spread, so it is ignored."
+    },
+    {
+     "id": "fig_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green or blue green growth on the surface."
+    },
+    {
+     "id": "fig_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "fig_black_share",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "black_share",
+       "t": "rot"
+      }
+     ],
+     "why": "Large black share. Needs one more rotten sign to decide."
+    },
+    {
+     "id": "fig_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "fig_white_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "white_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Heavy sugar crystals. Fig is old and dry."
+    }
+   ]
+  },
+  "raisin": {
+   "group": "dry_fruit",
+   "per_object": true,
+   "features_off": [
+    "wrinkle",
+    "spot_density"
+   ],
+   "never_rot_alone": [
+    "dark_share",
+    "black_share",
+    "brown_share",
+    "wrinkle",
+    "white_share",
+    "spot_density"
+   ],
+   "normal": [
+    "Very wrinkled skin",
+    "Dark brown, black or golden colour by type",
+    "White sugar specks",
+    "Slight stickiness and shine"
+   ],
+   "warning": [
+    "Heavy sugar crystals",
+    "Very hard and dry look"
+   ],
+   "rotten": [
+    "Fuzzy white, grey or green mould",
+    "Wet, leaking or fermented look",
+    "Clumped and dark sunken patches"
+   ],
+   "rules": [
+    {
+     "id": "raisin_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy growth. Sugar specks are small and hard, so they are ignored."
+    },
+    {
+     "id": "raisin_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green or blue green growth on the surface."
+    },
+    {
+     "id": "raisin_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "raisin_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "raisin_white_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "white_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Heavy sugar crystals."
+    }
+   ]
+  },
+  "cocoa_bean": {
+   "group": "specialty",
+   "per_object": true,
+   "features_off": [
+    "wrinkle",
+    "spot_density"
+   ],
+   "never_rot_alone": [
+    "dark_share",
+    "brown_share",
+    "white_share",
+    "wrinkle",
+    "spot_density"
+   ],
+   "normal": [
+    "Dark brown colour",
+    "Wrinkled shell",
+    "Thin smooth white fat bloom",
+    "Slightly uneven colour"
+   ],
+   "warning": [
+    "Heavy white coating",
+    "Flat or shrivelled look"
+   ],
+   "rotten": [
+    "Fuzzy white, grey or green mould",
+    "Insect or sprout holes",
+    "Large dark wet patch",
+    "Grey slaty colour inside on cut beans"
+   ],
+   "rules": [
+    {
+     "id": "cocoa_bean_mould_white",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_white",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy and patchy growth. Fat bloom is smooth and thin, so it is ignored."
+    },
+    {
+     "id": "cocoa_bean_mould_green",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "mould_green",
+       "t": "rot"
+      }
+     ],
+     "why": "Fuzzy green or blue green growth on the surface."
+    },
+    {
+     "id": "cocoa_bean_big_patch",
+     "type": "hard_rotten",
+     "all": [
+      {
+       "f": "largest_patch",
+       "t": "rot"
+      }
+     ],
+     "why": "One large connected dark patch. Small spots do not count."
+    },
+    {
+     "id": "cocoa_bean_collapsed",
+     "type": "soft_rotten",
+     "all": [
+      {
+       "f": "shape_irregularity",
+       "t": "rot"
+      }
+     ],
+     "why": "Shape looks collapsed or leaking. Needs one more rotten sign."
+    },
+    {
+     "id": "cocoa_bean_white_share_warn",
+     "type": "warning",
+     "all": [
+      {
+       "f": "white_share",
+       "t": "warn"
+      }
+     ],
+     "why": "Heavy white coating."
+    }
+   ]
+  }
+ }
+}

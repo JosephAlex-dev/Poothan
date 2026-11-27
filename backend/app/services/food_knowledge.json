@@ -1,0 +1,825 @@
+{
+ "version": 1,
+ "general": {
+  "fruits": "Shelf life is controlled by respiration, water loss, ethylene, chilling injury, bruising and microbes. Climacteric fruit (apple, banana, mango, tomato) ripen after harvest and give off ethylene. Not climacteric fruit (grape, orange, strawberry) do not ripen after harvest.",
+  "vegetables": "Most vegetables age by water loss, bruising and microbes. Many are damaged by cold (chilling injury). Some yellow or turn bitter with ethylene (cucumber, bitter gourd, carrot).",
+  "dry_fruits_and_nuts": "Life is controlled by moisture, air, light, heat, insects and mould. Nuts have oils that slowly go rancid. Mould on nuts is unsafe to eat.",
+  "sensor_link": "Gas sensor readings can reflect ethylene and rot gases. Humidity links to water loss and mould. Temperature controls how fast ageing and rot go.",
+  "for_the_ml_model": [
+   "Colour change is not always spoilage (banana, tomato, bell pepper, mango).",
+   "Natural texture is not always age (almond ridges, raisin wrinkles, bitter gourd warts).",
+   "White coatings can be harmless bloom or mould. Check if it is smooth and even or fuzzy and patchy.",
+   "Look at confusable pairs and add hard examples of them in training.",
+   "A rule or model result for one food must never be copied to another food."
+  ],
+  "source_note": "Written from general food science knowledge. Check each claim against your own literature review files before using it in the paper."
+ },
+ "foods": {
+  "apple": {
+   "group": "fruit",
+   "how_to_identify": "Round to slightly flat fruit. Small dip at the stem end and a small dry calyx at the bottom. Smooth, slightly waxy skin.",
+   "variety_looks_that_are_normal": "Red, green, yellow or striped skin. Russet netting near the stem. Small pale dots.",
+   "quality_stages": [
+    [
+     "Unripe",
+     "Hard and dull, green or pale ground colour"
+    ],
+    [
+     "Ripe",
+     "Full variety colour, shiny, firm"
+    ],
+    [
+     "Overmature",
+     "Dull, wrinkles starting, flat soft bruises"
+    ],
+    [
+     "Spoiled",
+     "Brown soft patches, mould, leaking"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Spreading brown soft rot",
+    "Blue green or white mould, often from a bruise or the stem end",
+    "Sunken brown pits or brown skin patches from storage disorders"
+   ],
+   "what_controls_shelf_life": [
+    "Warm storage speeds ageing",
+    "Ethylene from other fruit speeds ageing",
+    "Bruises are the start of most rot",
+    "Low humidity causes wrinkling"
+   ],
+   "can_be_confused_with": [
+    "Tomato (red, round)",
+    "Red bell pepper"
+   ],
+   "image_tips": "Look for the stem dip and the calyx. Tomato has a green star shaped calyx instead.",
+   "ethylene_behaviour": "Produces ethylene and ripens after harvest (climacteric)."
+  },
+  "banana": {
+   "group": "fruit",
+   "how_to_identify": "Curved finger shaped fruit in a hand. Ridged sides. Stem crown at the top and a dark tip at the bottom.",
+   "variety_looks_that_are_normal": "Green to yellow. Small brown freckles when ripe. Red or short banana types exist.",
+   "quality_stages": [
+    [
+     "Unripe",
+     "Green and hard"
+    ],
+    [
+     "Ripening",
+     "Yellow green"
+    ],
+    [
+     "Ripe",
+     "Full yellow, few freckles"
+    ],
+    [
+     "Overripe",
+     "Many freckles joining, brown share rising, soft"
+    ],
+    [
+     "Spoiled",
+     "Big black patch, mushy, mould at the crown, leaking"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "One big connected black or very dark area",
+    "Collapsed or split skin with leaking",
+    "White or grey mould at the crown or on the peel"
+   ],
+   "what_controls_shelf_life": [
+    "Ethylene and warmth speed ripening",
+    "Too cold gives chilling injury: grey brown skin that can look like rot but is not the same",
+    "Bruising and a crushed crown shorten life"
+   ],
+   "can_be_confused_with": [
+    "Plantain (longer and thicker)"
+   ],
+   "image_tips": "Check the crown and the tip. Cold damaged skin is dull grey brown over a wide area. Rot is a dark soft patch.",
+   "ethylene_behaviour": "Ripens after harvest (climacteric). Gives off and reacts to ethylene."
+  },
+  "grape": {
+   "group": "fruit",
+   "how_to_identify": "Small round or oval berries on a thin green or brown stem, in a bunch.",
+   "variety_looks_that_are_normal": "Green, red or black. White powdery bloom on the skin. Berries in one bunch can differ a little in colour.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Plump berries, green flexible stem, even bloom"
+    ],
+    [
+     "Ageing",
+     "Dull skin, stem turning brown and dry"
+    ],
+    [
+     "Shrivelling",
+     "Wrinkled berries, falling off the stem"
+    ],
+    [
+     "Spoiled",
+     "Brown soft berries, split berries, fuzzy mould"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Brown soft berries",
+    "Split berries with leaking juice",
+    "Fuzzy grey or white mould that spreads between berries",
+    "Dark sunken spots"
+   ],
+   "what_controls_shelf_life": [
+    "Stem condition shows freshness",
+    "Warm storage and moisture on the fruit speed mould",
+    "Mould spreads from one bad berry to others",
+    "Water loss causes shrivelling"
+   ],
+   "can_be_confused_with": [
+    "Raisin (dried and wrinkled)",
+    "Small plum",
+    "Black olive or berry"
+   ],
+   "image_tips": "Judge berry by berry. Bloom is smooth and even. Mould is fuzzy and patchy.",
+   "ethylene_behaviour": "Does not ripen after harvest (not climacteric)."
+  },
+  "mango": {
+   "group": "fruit",
+   "how_to_identify": "Oval or kidney shaped fruit with a stem end and a small beak at the tip. Smooth skin with tiny pale dots.",
+   "variety_looks_that_are_normal": "Green, yellow, orange or red blush by variety and ripeness. Small dark dots. Sap marks near the stem.",
+   "quality_stages": [
+    [
+     "Unripe",
+     "Green, hard"
+    ],
+    [
+     "Ripening",
+     "Colour change begins, slight give"
+    ],
+    [
+     "Ripe",
+     "Full colour, soft give, sweet smell"
+    ],
+    [
+     "Overripe",
+     "Wrinkles, large soft areas, spreading brown spots"
+    ],
+    [
+     "Spoiled",
+     "Large black sunken patches, mould near the stem, leaking"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Black sunken spots that grow and join (a common fruit disease)",
+    "Rot starting at the stem end",
+    "Collapsed soft flesh and leaking"
+   ],
+   "what_controls_shelf_life": [
+    "Ethylene and warmth speed ripening",
+    "Too cold gives chilling injury: grey skin and uneven ripening",
+    "Bruising and sap burn",
+    "Humidity helps mould"
+   ],
+   "can_be_confused_with": [
+    "Orange or yellow papaya",
+    "Peach",
+    "Apple (some red varieties)"
+   ],
+   "image_tips": "Small dots are normal. Look for dark spots that are large, sunken and spreading.",
+   "ethylene_behaviour": "Ripens after harvest (climacteric)."
+  },
+  "orange": {
+   "group": "fruit",
+   "how_to_identify": "Round fruit with a dimpled peel (oil glands). Navel mark on some types. Small stem button.",
+   "variety_looks_that_are_normal": "Orange, yellow orange or partly green. Green patches can show on a ripe fruit. Rough or smooth peel.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Firm, heavy, shiny peel"
+    ],
+    [
+     "Ageing",
+     "Dull and hard peel, light feel"
+    ],
+    [
+     "Dehydrated",
+     "Wrinkled, soft peel"
+    ],
+    [
+     "Spoiled",
+     "Soft spots, blue green or white mould, leaking"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Soft spot followed by blue green powdery mould, then white fuzz",
+    "Brown sunken soft patches",
+    "Sour smell and leaking"
+   ],
+   "what_controls_shelf_life": [
+    "Mould spreads from damaged or soft fruit",
+    "Water loss dries and wrinkles the peel",
+    "Warm and humid air helps mould"
+   ],
+   "can_be_confused_with": [
+    "Mandarin or tangerine",
+    "Mango (orange types)",
+    "Grapefruit"
+   ],
+   "image_tips": "Green skin patches are smooth. Mould is powdery and spreads from a soft spot.",
+   "ethylene_behaviour": "Does not ripen after harvest (not climacteric)."
+  },
+  "strawberry": {
+   "group": "fruit",
+   "how_to_identify": "Heart or cone shaped red fruit with tiny seeds on the outside and a green leaf cap.",
+   "variety_looks_that_are_normal": "Yellow seeds. Pale or white shoulder near the cap. Colour from light red to deep red.",
+   "quality_stages": [
+    [
+     "Unripe",
+     "White or pale, hard"
+    ],
+    [
+     "Ripe",
+     "Even bright red, shiny, green cap"
+    ],
+    [
+     "Overripe",
+     "Very dark red, soft, dull"
+    ],
+    [
+     "Spoiled",
+     "Brown or black soft patches, grey mould, leaking"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Soft brown patch that leaks juice",
+    "Grey fuzzy mould that spreads fast",
+    "Collapsed shape"
+   ],
+   "what_controls_shelf_life": [
+    "Very perishable",
+    "Does not ripen after harvest",
+    "Moisture on the fruit and warmth speed mould",
+    "Bruises start rot quickly"
+   ],
+   "can_be_confused_with": [
+    "Raspberry",
+    "Small tomato",
+    "Cherry"
+   ],
+   "image_tips": "Seeds look like dark dots but are small and regular. Rot is one soft dark patch or grey fuzz.",
+   "ethylene_behaviour": "Does not ripen after harvest (not climacteric)."
+  },
+  "bell_pepper": {
+   "group": "vegetable",
+   "how_to_identify": "Blocky fruit with three or four lobes, glossy thick walled skin, green stem cap.",
+   "variety_looks_that_are_normal": "Green, yellow, orange, red or purple. Green slowly turns to red as it ripens. Natural ridges.",
+   "quality_stages": [
+    [
+     "Mature green",
+     "Firm, glossy, dark green"
+    ],
+    [
+     "Colour change",
+     "Green with yellow, orange or red areas. This is ripening, not spoilage"
+    ],
+    [
+     "Ripe colour",
+     "Full colour, firm"
+    ],
+    [
+     "Ageing",
+     "Dull skin, wrinkles near the shoulder, soft dents"
+    ],
+    [
+     "Spoiled",
+     "Sunken soft dark patches, mould near the stem, slime"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Sunken soft dark spots that grow",
+    "White or grey mould at the stem end or cut areas",
+    "Slimy collapsed walls"
+   ],
+   "what_controls_shelf_life": [
+    "Chilling injury from cold: pitting and soft spots",
+    "Low humidity causes wrinkling",
+    "High humidity with warmth helps rot",
+    "Sunscald can leave pale papery patches that look like damage"
+   ],
+   "can_be_confused_with": [
+    "Capsicum (often the same vegetable)",
+    "Chile pepper",
+    "Red tomato"
+   ],
+   "image_tips": "Colour change is normal. Sunscald is pale and papery, not soft and dark.",
+   "ethylene_behaviour": "Does not ripen much after harvest (not climacteric)."
+  },
+  "capsicum": {
+   "group": "vegetable",
+   "how_to_identify": "In many places capsicum means the same blocky pepper as bell pepper. If your dataset has other shapes, treat those as a separate type.",
+   "variety_looks_that_are_normal": "Same as bell pepper.",
+   "quality_stages": [
+    [
+     "Same as bell pepper",
+     "Use the bell pepper stages"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Same as bell pepper"
+   ],
+   "what_controls_shelf_life": [
+    "Same as bell pepper"
+   ],
+   "can_be_confused_with": [
+    "Bell pepper",
+    "Chile pepper"
+   ],
+   "image_tips": "Check which shape your capsicum images show before using the bell pepper rules.",
+   "ethylene_behaviour": "Same as bell pepper."
+  },
+  "bitter_gourd": {
+   "group": "vegetable",
+   "how_to_identify": "Long, tapered fruit with ridges and bumpy warts. Green skin.",
+   "variety_looks_that_are_normal": "Dark or light green. Bumpy Indian type or smoother pale type. Warts are normal.",
+   "quality_stages": [
+    [
+     "Tender",
+     "Firm, green, best to eat"
+    ],
+    [
+     "Mature",
+     "Lighter green, firmer, seeds forming"
+    ],
+    [
+     "Overripe",
+     "Yellow or orange patches, may split to show red seeds"
+    ],
+    [
+     "Spoiled",
+     "Black or brown soft patches, mould, slime, collapse"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Soft black or brown patches",
+    "White mould",
+    "Slime and collapsed body"
+   ],
+   "what_controls_shelf_life": [
+    "Yellowing is a sign of age and can be sped by ethylene",
+    "Chilling injury from cold",
+    "Moisture loss shrivels it",
+    "Warm humid air helps rot"
+   ],
+   "can_be_confused_with": [
+    "Cucumber",
+    "Ridge gourd",
+    "Zucchini"
+   ],
+   "image_tips": "Warts and ridges are normal. Yellow means overripe, not always rotten.",
+   "ethylene_behaviour": "Yellows with age. Sensitive to ethylene."
+  },
+  "carrot": {
+   "group": "vegetable",
+   "how_to_identify": "Tapered root with fine hair roots and a green top end.",
+   "variety_looks_that_are_normal": "Orange most often. Purple, yellow, red or white types exist. Green shoulder from sunlight.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Firm and crisp, bright colour"
+    ],
+    [
+     "Dehydrating",
+     "White dry blush, rubbery and bendy"
+    ],
+    [
+     "Old",
+     "Wrinkles, sprouting at the top"
+    ],
+    [
+     "Spoiled",
+     "Slimy dark soft patches, white fuzzy mould, black sunken areas"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Slimy soft rot",
+    "White or grey fuzzy mould",
+    "Black sunken areas"
+   ],
+   "what_controls_shelf_life": [
+    "Water loss makes it rubbery",
+    "Ethylene can make it taste bitter",
+    "Wet storage helps rot",
+    "Cuts and breaks start rot"
+   ],
+   "can_be_confused_with": [
+    "Parsnip",
+    "Radish",
+    "Sweet potato",
+    "Orange coloured chili"
+   ],
+   "image_tips": "Dry white blush is smooth and thin. Mould is fuzzy and patchy.",
+   "ethylene_behaviour": "Does not ripen. Sensitive to ethylene."
+  },
+  "chile_pepper": {
+   "group": "vegetable",
+   "how_to_identify": "Slender or curved pod, thin skin, small stem cap. Green types are picked before they turn red.",
+   "variety_looks_that_are_normal": "Green, yellow or red. Smooth or naturally wrinkled skin depending on type.",
+   "quality_stages": [
+    [
+     "Fresh green",
+     "Firm, shiny, green"
+    ],
+    [
+     "Turning",
+     "Green with red or yellow areas. This is ripening"
+    ],
+    [
+     "Ageing",
+     "Dull, wrinkled, yellowing green chili"
+    ],
+    [
+     "Spoiled",
+     "Soft black or brown spots, mould at the stem, slime"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Soft dark spots",
+    "White fuzzy mould at the stem cap",
+    "Slime and collapsed shape"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture loss shrivels it",
+    "Chilling injury from cold",
+    "Warm and humid air helps mould at the stem",
+    "Bruising"
+   ],
+   "can_be_confused_with": [
+    "Capsicum",
+    "Okra",
+    "Green beans",
+    "Small ridge gourd"
+   ],
+   "image_tips": "Okra has ridges and fine hairs. Chili is smooth and curved.",
+   "ethylene_behaviour": "Not strongly climacteric. Ripens on the plant."
+  },
+  "cucumber": {
+   "group": "vegetable",
+   "how_to_identify": "Long cylinder with green skin and a waxy shine. Light stripes on some types.",
+   "variety_looks_that_are_normal": "Dark to light green. Light yellow belly spot where it touched the soil. Small bumps.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Firm, green, smooth"
+    ],
+    [
+     "Ageing",
+     "Wrinkled tip, soft ends"
+    ],
+    [
+     "Overripe",
+     "Yellowing over a large area"
+    ],
+    [
+     "Spoiled",
+     "Soft watery sunken spots, slime, mould"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Watery sunken soft spots",
+    "Slime",
+    "White mould",
+    "Soft collapsed ends"
+   ],
+   "what_controls_shelf_life": [
+    "Chilling injury from cold: pits and water soaked patches",
+    "Ethylene causes yellowing",
+    "Water loss shrivels it",
+    "Warm humid air helps rot"
+   ],
+   "can_be_confused_with": [
+    "Zucchini",
+    "Bitter gourd",
+    "Ridge gourd"
+   ],
+   "image_tips": "A small pale belly spot is normal. Large yellow areas mean overripe.",
+   "ethylene_behaviour": "Does not ripen. Yellows when exposed to ethylene."
+  },
+  "okra": {
+   "group": "vegetable",
+   "how_to_identify": "Narrow ridged pod, tapering to a tip, with a stem cap and fine hairs.",
+   "variety_looks_that_are_normal": "Green, also red types. Light hairs. Small marks along the ridges.",
+   "quality_stages": [
+    [
+     "Tender",
+     "Snaps easily at the tip, bright green"
+    ],
+    [
+     "Older",
+     "Hard and fibrous, tip bends instead of snapping"
+    ],
+    [
+     "Ageing",
+     "Brown or black lines along ridges, dry tip, wrinkles"
+    ],
+    [
+     "Spoiled",
+     "Slimy dark soft areas, black patches, mould"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Slimy dark soft pods",
+    "Large black patches",
+    "White mould",
+    "Mushy shape"
+   ],
+   "what_controls_shelf_life": [
+    "Very perishable",
+    "Bruises show as dark ridge lines",
+    "Chilling injury from cold",
+    "Warm humid air helps rot"
+   ],
+   "can_be_confused_with": [
+    "Green chili",
+    "Green beans",
+    "Ridge gourd"
+   ],
+   "image_tips": "Ridge bruising is a warning. Large soft black areas mean rot.",
+   "ethylene_behaviour": "Gives off some ethylene. Ages fast."
+  },
+  "potato": {
+   "group": "vegetable",
+   "how_to_identify": "Oval or round tuber with shallow eyes. Skin is dry and often has soil marks.",
+   "variety_looks_that_are_normal": "Brown, tan, red or yellow skin. Rough scab like skin on some types. Small scratches.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Firm, smooth skin, no sprouts"
+    ],
+    [
+     "Old",
+     "Wrinkled skin, small sprouts at the eyes"
+    ],
+    [
+     "Light damaged",
+     "Green patches under the skin. Unsafe to eat as it is"
+    ],
+    [
+     "Spoiled",
+     "Soft wet patches, sunken dark areas, mould, bad smell"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Soft wet rot with a bad smell",
+    "Dry sunken wrinkled patches with rings",
+    "Dark sunken brown patches",
+    "White, grey or pink mould"
+   ],
+   "what_controls_shelf_life": [
+    "Light causes green skin",
+    "Warmth and light cause sprouting",
+    "Very cold storage makes it sweet",
+    "Moisture and bruises help rot"
+   ],
+   "can_be_confused_with": [
+    "Sweet potato",
+    "Ginger root",
+    "Onion (round types)"
+   ],
+   "image_tips": "Eyes, soil and scab are normal. Discrete black moles are fungal sclerotia (Black Scurf), never sugar freckles. Sprouting indicates aging with solanine risk. Green skin is a critical safety flag.",
+   "ethylene_behaviour": "Does not ripen. Sprouting is the main ageing sign. Tubers never develop climacteric sugar spots or freckles."
+  },
+  "tomato": {
+   "group": "vegetable",
+   "how_to_identify": "Round to oval fruit with a green star shaped calyx and a stem scar.",
+   "variety_looks_that_are_normal": "Green to red, also yellow or orange types. Yellow shoulders. Small cracks around the stem.",
+   "quality_stages": [
+    [
+     "Mature green",
+     "Hard, green"
+    ],
+    [
+     "Breaker",
+     "Colour starts to turn"
+    ],
+    [
+     "Ripe",
+     "Full red, slight give"
+    ],
+    [
+     "Overripe",
+     "Wrinkles, soft, dull"
+    ],
+    [
+     "Spoiled",
+     "Sunken water soaked patch, mould, leaking, collapse"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Sunken water soaked dark patch",
+    "White or grey mould",
+    "Leaking soft skin",
+    "Dry leathery dark patch at the bottom end is a growing disorder, not a normal sign"
+   ],
+   "what_controls_shelf_life": [
+    "Ethylene and warmth speed ripening",
+    "Cold damages unripe fruit",
+    "Bruising",
+    "Cracks let mould in"
+   ],
+   "can_be_confused_with": [
+    "Red apple",
+    "Red bell pepper",
+    "Chili"
+   ],
+   "image_tips": "Look for the star shaped calyx. Small stem cracks are normal. A large wet sunken patch is not.",
+   "ethylene_behaviour": "Ripens after harvest (climacteric)."
+  },
+  "almond": {
+   "group": "dry_fruit",
+   "how_to_identify": "Flat teardrop shaped nut with a brown skin that has fine ridges.",
+   "variety_looks_that_are_normal": "Tan to brown skin. Natural ridges and lines. Some are blanched and look pale.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Even tan or brown colour, dry, crisp"
+    ],
+    [
+     "Ageing",
+     "Darker colour, oily marks"
+    ],
+    [
+     "Spoiled",
+     "Fuzzy mould, black spots, insect holes, dark crumbly inside"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Fuzzy mould of any colour (unsafe, do not eat)",
+    "Black spots",
+    "Small round insect holes and webbing",
+    "Rancid smell cannot be seen in a photo"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture, heat, light and air shorten life",
+    "Oils slowly go rancid",
+    "Insects and mould grow in damp storage",
+    "Airtight cool storage helps"
+   ],
+   "can_be_confused_with": [
+    "Cashew",
+    "Date",
+    "Cocoa bean",
+    "Dark raisin"
+   ],
+   "image_tips": "Ridges are normal skin texture, not wrinkles from age.",
+   "ethylene_behaviour": "Dry food. Water and oxygen control life."
+  },
+  "cashew": {
+   "group": "dry_fruit",
+   "how_to_identify": "Curved kidney shaped nut with a smooth pale surface.",
+   "variety_looks_that_are_normal": "Pale cream or ivory. Slightly darker tip. Roasted types are golden.",
+   "quality_stages": [
+    [
+     "Fresh",
+     "Even pale cream, dry"
+    ],
+    [
+     "Ageing",
+     "Yellowing, oily marks, shrivel"
+    ],
+    [
+     "Spoiled",
+     "Fuzzy mould, black patches, dark brown shrivel, holes"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Fuzzy mould",
+    "Black or dark brown patches",
+    "Holes from insects",
+    "Sour or rancid smell cannot be seen in a photo"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture, heat, light and air shorten life",
+    "Oils go rancid",
+    "Insects and mould in damp storage"
+   ],
+   "can_be_confused_with": [
+    "Almond",
+    "Peanut",
+    "Kidney bean"
+   ],
+   "image_tips": "Cream colour is normal. Yellow, oily or dark areas are the warning.",
+   "ethylene_behaviour": "Dry food. Water and oxygen control life."
+  },
+  "fig": {
+   "group": "dry_fruit",
+   "how_to_identify": "Pear shaped or round fruit with a small crown opening. Tiny seeds inside. Dried figs are flat and brown.",
+   "variety_looks_that_are_normal": "Green, purple, brown or black. White sugar bloom on dried figs. Small crack at the crown.",
+   "quality_stages": [
+    [
+     "Fresh dried",
+     "Soft chewy, even colour"
+    ],
+    [
+     "Ageing",
+     "Hard, heavy sugar crystals"
+    ],
+    [
+     "Spoiled",
+     "Fuzzy mould, sour fermented look, leaking, insect damage"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Fuzzy white, grey, green or black mould",
+    "Wet leaking or fermented look",
+    "Insect holes and dust"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture is the main risk",
+    "Sugar rich so insects and mould grow when damp",
+    "Heat hardens and darkens it",
+    "Airtight cool storage helps"
+   ],
+   "can_be_confused_with": [
+    "Date",
+    "Raisin",
+    "Plum",
+    "Cocoa bean"
+   ],
+   "image_tips": "Sugar bloom is fine, hard and evenly spread. Mould is fuzzy and patchy.",
+   "ethylene_behaviour": "Fresh figs are very perishable. Dried figs are controlled by moisture."
+  },
+  "raisin": {
+   "group": "dry_fruit",
+   "how_to_identify": "Small dried grape, wrinkled, sticky or slightly shiny.",
+   "variety_looks_that_are_normal": "Dark brown, black or golden. Very wrinkled by nature. White sugar specks.",
+   "quality_stages": [
+    [
+     "Fresh dried",
+     "Plump, soft, even colour"
+    ],
+    [
+     "Ageing",
+     "Hard, dry, heavy sugar crystals"
+    ],
+    [
+     "Spoiled",
+     "Fuzzy mould, fermented look, clumps, insects"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Fuzzy mould",
+    "Wet leaking or fermented look",
+    "Clumps with dark sunken patches",
+    "Webbing from insects"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture and warmth cause mould and fermentation",
+    "Insects in open storage",
+    "Sugar crystals form with age",
+    "Airtight cool storage helps"
+   ],
+   "can_be_confused_with": [
+    "Dried currant",
+    "Dried cranberry",
+    "Black fig pieces",
+    "Cocoa bean"
+   ],
+   "image_tips": "Wrinkles and dark colour are normal. Fuzz is the problem.",
+   "ethylene_behaviour": "Dry food. Moisture controls life."
+  },
+  "cocoa_bean": {
+   "group": "specialty",
+   "how_to_identify": "Flat oval seed with a brown shell after fermenting and drying. Inside is brown and ridged.",
+   "variety_looks_that_are_normal": "Dark brown. Wrinkled shell. Thin smooth white fat bloom. Slight colour differences.",
+   "quality_stages": [
+    [
+     "Well dried",
+     "Even dark brown, brittle shell, dry"
+    ],
+    [
+     "Ageing",
+     "Heavy white coating, flat or shrivelled look"
+    ],
+    [
+     "Spoiled",
+     "Fuzzy mould, insect or sprout holes, large dark wet patch, grey slaty inside"
+    ]
+   ],
+   "how_spoilage_looks": [
+    "Fuzzy white, grey or green mould",
+    "Insect or sprout holes",
+    "Dark wet patch",
+    "Grey slaty colour inside when beans are cut open (needs cut test images)"
+   ],
+   "what_controls_shelf_life": [
+    "Moisture is the main risk",
+    "Poor drying and poor fermenting lower quality",
+    "Insects in storage",
+    "Warm humid air helps mould"
+   ],
+   "can_be_confused_with": [
+    "Coffee bean",
+    "Almond",
+    "Date seed"
+   ],
+   "image_tips": "Dark colour and wrinkles are normal. Fat bloom is smooth. Mould is fuzzy.",
+   "ethylene_behaviour": "Dry seed. Moisture controls life."
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "classes": [
+    "Adulterated",
+    "Fresh",
+    "Rotten"
+  ],
+  "best_val_acc": 98.7356
+}

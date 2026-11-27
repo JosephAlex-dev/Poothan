@@ -1,0 +1,50 @@
+# Dependencies & virtual environments
+node_modules/
+venv/
+.venv/
+.venv-ml/
+backend/venv/
+backend/.venv/
+backend/.venv-ml/
+
+# Build & cache outputs
+dist/
+dist-ssr/
+dev-dist/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+logs/
+*.log
+
+# Environment variables & private credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+Gemi_.txt
+*.key
+*.pem
+
+# Runtime data, uploads & local databases
+*.db
+backend/poothan.db
+uploads/
+backend/uploads/
+backend/app/uploads/
+
+# Large research datasets (excluded from GitHub; see README.md)
+dataset/
+research_data/
+backend/datasets/
+backend/dataset_reports/
+backend/ml_reports/
+
+# OS & Editor files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

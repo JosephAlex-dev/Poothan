@@ -1,0 +1,25 @@
+{
+  "classes": [
+    "Almond",
+    "Apple",
+    "Banana",
+    "BellPepper",
+    "BitterGourd",
+    "Capsicum",
+    "Carrot",
+    "Cashew",
+    "ChilePepper",
+    "CocoaBean",
+    "Cucumber",
+    "Fig",
+    "Grape",
+    "Mango",
+    "Okra",
+    "Orange",
+    "Potato",
+    "Raisin",
+    "Strawberry",
+    "Tomato"
+  ],
+  "best_val_acc": 99.7915
+}
